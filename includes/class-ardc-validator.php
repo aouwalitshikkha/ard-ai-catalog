@@ -47,8 +47,8 @@ class ARDC_Validator {
 			self::add( $issues, 'warning', '', __( 'Top-level "collections" is not part of ARD and is ignored. Model hierarchies as nested catalog entries inside "entries" instead.', 'ard-ai-catalog' ) );
 		}
 
-		if ( isset( $manifest['host'] ) && is_array( $manifest['host'] ) && empty( $manifest['host']['displayName'] ) ) {
-			self::add( $issues, 'error', '', __( 'The top-level "host" object must contain "displayName".', 'ard-ai-catalog' ) );
+		if ( array_key_exists( 'host', $manifest ) ) {
+			self::validate_host( $manifest['host'], $issues );
 		}
 
 		$seen_pairs = array();
@@ -247,6 +247,52 @@ class ARDC_Validator {
 		}
 
 		return $issues;
+	}
+
+	/**
+	 * Validate the optional top-level "host" object.
+	 *
+	 * The host is optional, but when present it must be a JSON object whose
+	 * "displayName" is a non-empty string.
+	 *
+	 * @param mixed $host   Host value from the manifest.
+	 * @param array $issues Issue list (by reference).
+	 */
+	private static function validate_host( $host, &$issues ) {
+		if ( is_object( $host ) ) {
+			$host = get_object_vars( $host );
+		}
+
+		if ( ! is_array( $host ) ) {
+			self::add( $issues, 'error', '', __( 'The top-level "host" value must be a JSON object.', 'ard-ai-catalog' ) );
+			return;
+		}
+
+		if ( ! empty( $host ) && array_keys( $host ) === range( 0, count( $host ) - 1 ) ) {
+			self::add( $issues, 'error', '', __( 'The top-level "host" value must be a JSON object, not a list.', 'ard-ai-catalog' ) );
+			return;
+		}
+
+		if ( ! array_key_exists( 'displayName', $host ) ) {
+			self::add( $issues, 'error', '', __( 'The top-level "host" object must contain a "displayName" string.', 'ard-ai-catalog' ) );
+		} elseif ( ! is_string( $host['displayName'] ) || '' === trim( $host['displayName'] ) ) {
+			self::add( $issues, 'error', '', __( 'The top-level "host.displayName" value must be a non-empty string.', 'ard-ai-catalog' ) );
+		}
+
+		foreach ( array( 'identifier', 'documentationUrl', 'logoUrl' ) as $member ) {
+			if ( array_key_exists( $member, $host ) && ! is_string( $host[ $member ] ) ) {
+				self::add(
+					$issues,
+					'error',
+					'',
+					sprintf(
+						/* translators: %s: member name inside the host object. */
+						__( 'The top-level "host.%s" value must be a string.', 'ard-ai-catalog' ),
+						$member
+					)
+				);
+			}
+		}
 	}
 
 	/**

@@ -1,0 +1,9 @@
+# Files and folders excluded from the distributable plugin ZIP (and SVN).
+.git
+.gitignore
+.github
+.distignore
+dist
+tests
+README.md
+*.zip

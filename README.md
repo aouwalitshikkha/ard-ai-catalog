@@ -65,6 +65,16 @@ All endpoints send `Access-Control-Allow-Origin: *`, `X-Content-Type-Options: no
 }
 ```
 
+## Tests
+
+Dependency-free unit tests cover conditional request parsing, subdirectory routing and host validation:
+
+```bash
+php tests/run-tests.php
+```
+
+The test suite is excluded from the installable ZIP via `.distignore`.
+
 ## Extension filters
 
 - `ardc_entries` — modify the entries array before the manifest is assembled.
@@ -85,8 +95,11 @@ includes/
   class-ardc-manifest.php       Manifest builder + built-in skill
   class-ardc-endpoints.php      Well-known endpoints, Link headers, robots.txt
   class-ardc-admin.php          Overview, Settings, download, self-test
-uninstall.php                   Removes option, resources and transients
+uninstall.php                   Removes settings and stored resources
 readme.txt                      WordPress.org style readme
+LICENSE                         GPL-2.0 license text
+tests/run-tests.php             Dependency-free unit tests
+.distignore                     Files excluded from distribution
 ```
 
 ## WordPress.org plugin directory checklist
