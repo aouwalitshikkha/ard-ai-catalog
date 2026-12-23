@@ -4,7 +4,7 @@ Tags: ard, ai-catalog, agent-discovery, mcp, agent-skills
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ Run Chrome Lighthouse (13.6+) on the homepage and check the ARD / agent discover
 Use the `ardc_entries`, `ardc_manifest`, `ardc_resource_entry`, `ardc_skill_entry` and `ardc_skill_markdown` filters.
 
 == Changelog ==
+
+= 1.0.1 =
+* WordPress.org submission update: the assigned plugin slug is `ard-ai-catalog`, matching the plugin text domain `ard-ai-catalog` (resolves the automated scan's TextDomainMismatch notice that appeared before the slug was changed).
+* Official Plugin Check passes with no errors or warnings.
 
 = 1.0.0 =
 * First public release for the WordPress.org plugin directory (plugin name: Aouwal AI Discovery Catalog; target slug/URL: `ard-ai-catalog`).

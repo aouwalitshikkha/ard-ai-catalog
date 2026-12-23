@@ -3,7 +3,7 @@
  * Plugin Name:       Aouwal AI Discovery Catalog
  * Plugin URI:        https://github.com/aouwalitshikkha/ard-ai-catalog
  * Description:       Publishes an Agentic Resource Discovery (ARD) manifest and AI Catalog at /.well-known/ard.json and /.well-known/ai-catalog.json, advertises it with Link headers, <link> tags and robots.txt, and ships a built-in WordPress site search Agent Skill.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            aouwal
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARDC_VERSION', '1.0.0' );
+define( 'ARDC_VERSION', '1.0.1' );
 define( 'ARDC_PLUGIN_FILE', __FILE__ );
 define( 'ARDC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ARDC_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
