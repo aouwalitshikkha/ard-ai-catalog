@@ -65,6 +65,14 @@ All endpoints send `Access-Control-Allow-Origin: *`, `X-Content-Type-Options: no
 }
 ```
 
+## Building the installable ZIP
+
+```bash
+php bin/build-zip.php
+```
+
+This writes `dist/ard-ai-catalog-<version>.zip` with a top-level `ard-ai-catalog/` folder and forward-slash entry names (do not use Windows `Compress-Archive`, which writes backslash separators that break the ZIP on Linux and in WordPress Playground).
+
 ## Tests
 
 Dependency-free unit tests cover conditional request parsing, subdirectory routing and host validation:
@@ -98,6 +106,7 @@ includes/
 uninstall.php                   Removes settings and stored resources
 readme.txt                      WordPress.org style readme
 LICENSE                         GPL-2.0 license text
+bin/build-zip.php               Builds the installable ZIP with forward-slash paths
 tests/run-tests.php             Dependency-free unit tests
 .distignore                     Files excluded from distribution
 ```
