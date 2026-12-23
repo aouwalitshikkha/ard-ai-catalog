@@ -1,0 +1,8 @@
+# Build artifacts (installable ZIP is produced locally in dist/)
+/dist/
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
