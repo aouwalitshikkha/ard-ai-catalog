@@ -32,7 +32,7 @@ class ARDC_Admin {
 	 */
 	public function add_menu() {
 		add_menu_page(
-			__( 'ARD & AI Catalog Publisher', 'ard-ai-catalog' ),
+			__( 'Aouwal AI Discovery Catalog', 'ard-ai-catalog' ),
 			__( 'AI Discovery', 'ard-ai-catalog' ),
 			'manage_options',
 			'ard-ai-catalog',
@@ -48,7 +48,7 @@ class ARDC_Admin {
 	public function add_submenus() {
 		add_submenu_page(
 			'ard-ai-catalog',
-			__( 'ARD & AI Catalog Settings', 'ard-ai-catalog' ),
+			__( 'Aouwal AI Discovery Catalog Settings', 'ard-ai-catalog' ),
 			__( 'Settings', 'ard-ai-catalog' ),
 			'manage_options',
 			'ardc-settings',
@@ -141,7 +141,7 @@ class ARDC_Admin {
 		);
 		?>
 		<div class="wrap ardc-wrap">
-			<h1><?php esc_html_e( 'ARD & AI Catalog Publisher', 'ard-ai-catalog' ); ?></h1>
+			<h1><?php esc_html_e( 'Aouwal AI Discovery Catalog', 'ard-ai-catalog' ); ?></h1>
 			<p class="ardc-lead"><?php esc_html_e( 'This site publishes an Agentic Resource Discovery (ARD) manifest that is also a valid AI Catalog. AI agents and registries can find your resources through the well-known endpoints, HTTP Link headers, HTML link tags and robots.txt.', 'ard-ai-catalog' ); ?></p>
 
 			<?php if ( ! $enabled ) : ?>
@@ -322,7 +322,7 @@ class ARDC_Admin {
 		$domain = ARDC_Settings::domain();
 		?>
 		<div class="wrap ardc-wrap">
-			<h1><?php esc_html_e( 'ARD & AI Catalog Settings', 'ard-ai-catalog' ); ?></h1>
+			<h1><?php esc_html_e( 'Aouwal AI Discovery Catalog Settings', 'ard-ai-catalog' ); ?></h1>
 			<?php settings_errors(); ?>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'ardc_settings' ); ?>

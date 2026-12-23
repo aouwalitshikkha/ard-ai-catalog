@@ -1,10 +1,10 @@
-=== ARD & AI Catalog Publisher ===
+=== Aouwal AI Discovery Catalog ===
 Contributors: aouwal
 Tags: ard, ai-catalog, agent-discovery, mcp, agent-skills
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,9 @@ Run Chrome Lighthouse (13.6+) on the homepage and check the ARD / agent discover
 Use the `ardc_entries`, `ardc_manifest`, `ardc_resource_entry`, `ardc_skill_entry` and `ardc_skill_markdown` filters.
 
 == Changelog ==
+
+= 0.1.3 =
+* Renamed the plugin to Aouwal AI Discovery Catalog.
 
 = 0.1.2 =
 * Fixed: manifest validation now requires an entry's `publisher` to be a JSON object with non-empty string `identifier` and `displayName` members, rejects non-string `publisher.identityType` values, and reports a present but null publisher.

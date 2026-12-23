@@ -1,4 +1,4 @@
-# ARD & AI Catalog Publisher
+# Aouwal AI Discovery Catalog
 
 A WordPress plugin that publishes an [Agentic Resource Discovery (ARD)](https://agenticresourcediscovery.org/spec/) manifest and [AI Catalog](https://ai-catalog.io/) so AI agents and registries can discover what a site offers.
 

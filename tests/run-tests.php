@@ -1,6 +1,6 @@
 <?php
 /**
- * Dependency-free unit tests for ARD & AI Catalog Publisher.
+ * Dependency-free unit tests for Aouwal AI Discovery Catalog.
  *
  * Usage: php tests/run-tests.php
  *
