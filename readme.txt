@@ -4,7 +4,7 @@ Tags: ard, ai-catalog, agent-discovery, mcp, agent-skills
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ Run Chrome Lighthouse (13.6+) on the homepage and check the ARD / agent discover
 Use the `ardc_entries`, `ardc_manifest`, `ardc_resource_entry`, `ardc_skill_entry` and `ardc_skill_markdown` filters.
 
 == Changelog ==
+
+= 0.1.2 =
+* Fixed: manifest validation now requires an entry's `publisher` to be a JSON object with non-empty string `identifier` and `displayName` members, rejects non-string `publisher.identityType` values, and reports a present but null publisher.
+* Added: unit tests for valid and invalid publisher objects.
 
 = 0.1.1 =
 * Fixed: `If-None-Match` now parses the header as an HTTP entity-tag list, handles `*`, supports weak comparison, and rejects partial or malformed values instead of using a substring match.

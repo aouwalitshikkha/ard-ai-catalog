@@ -414,6 +414,185 @@ ardc_test(
 );
 
 /* -------------------------------------------------------------------------
+ * Issue #4: entry publisher validation.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Manifest whose single valid entry carries the given publisher value.
+ *
+ * @param mixed $publisher Publisher value.
+ * @return array
+ */
+function ardc_test_with_publisher( $publisher ) {
+	$manifest                             = ardc_test_manifest();
+	$manifest['entries'][0]['publisher'] = $publisher;
+	return $manifest;
+}
+
+/**
+ * Error-level issues whose message mentions the publisher object.
+ *
+ * @param array $manifest Manifest.
+ * @return array
+ */
+function ardc_test_publisher_errors( $manifest ) {
+	$out = array();
+	foreach ( ARDC_Validator::validate( $manifest ) as $issue ) {
+		if ( 'error' === $issue['severity'] && false !== stripos( $issue['message'], 'publisher' ) ) {
+			$out[] = $issue['message'];
+		}
+	}
+	return $out;
+}
+
+ardc_test(
+	'publisher: absent publisher is valid',
+	function () {
+		ardc_assert_same( array(), ardc_test_errors( ardc_test_manifest() ) );
+	}
+);
+
+ardc_test(
+	'publisher: valid publisher object passes',
+	function () {
+		$publisher = array(
+			'identifier'   => 'did:web:example.com',
+			'displayName'  => 'Example Publisher',
+			'identityType' => 'did',
+		);
+		ardc_assert_same( array(), ardc_test_errors( ardc_test_with_publisher( $publisher ) ) );
+	}
+);
+
+ardc_test(
+	'publisher: stdClass publisher passes',
+	function () {
+		$publisher = (object) array(
+			'identifier'  => 'did:web:example.com',
+			'displayName' => 'Example Publisher',
+		);
+		ardc_assert_same( array(), ardc_test_errors( ardc_test_with_publisher( $publisher ) ) );
+	}
+);
+
+ardc_test(
+	'publisher: missing identifier rejected',
+	function () {
+		$errors = ardc_test_publisher_errors( ardc_test_with_publisher( array( 'displayName' => 'Example Publisher' ) ) );
+		ardc_assert( 1 === count( $errors ), 'Expected exactly one publisher error, got ' . count( $errors ) . '.' );
+		ardc_assert( false !== strpos( $errors[0], 'identifier' ), 'Expected the error to name identifier.' );
+	}
+);
+
+ardc_test(
+	'publisher: missing displayName rejected',
+	function () {
+		$errors = ardc_test_publisher_errors( ardc_test_with_publisher( array( 'identifier' => 'did:web:example.com' ) ) );
+		ardc_assert( 1 === count( $errors ), 'Expected exactly one publisher error, got ' . count( $errors ) . '.' );
+		ardc_assert( false !== strpos( $errors[0], 'displayName' ), 'Expected the error to name displayName.' );
+	}
+);
+
+ardc_test(
+	'publisher: empty publisher object reports both required members',
+	function () {
+		ardc_assert_same( 2, count( ardc_test_publisher_errors( ardc_test_with_publisher( array() ) ) ) );
+		ardc_assert_same( 2, count( ardc_test_publisher_errors( ardc_test_with_publisher( new stdClass() ) ) ) );
+	}
+);
+
+$invalid_publisher_values = array(
+	'string'  => 'acme',
+	'integer' => 123,
+	'float'   => 1.5,
+	'true'    => true,
+	'false'   => false,
+	'null'    => null,
+	'list'    => array( 'a', 'b' ),
+);
+
+foreach ( $invalid_publisher_values as $label => $publisher ) {
+	ardc_test(
+		'publisher: invalid publisher value rejected (' . $label . ')',
+		function () use ( $publisher ) {
+			$errors = ardc_test_publisher_errors( ardc_test_with_publisher( $publisher ) );
+			ardc_assert( 1 === count( $errors ), 'Expected exactly one publisher error, got ' . count( $errors ) . '.' );
+			ardc_assert( false !== strpos( $errors[0], 'JSON object' ), 'Expected the message to mention JSON object.' );
+		}
+	);
+}
+
+$invalid_publisher_members = array(
+	'integer'          => 123,
+	'float'            => 1.5,
+	'true'             => true,
+	'false'            => false,
+	'null'             => null,
+	'array'            => array( 'Example' ),
+	'object'           => new stdClass(),
+	'empty string'     => '',
+	'whitespace string' => "  \t",
+);
+
+foreach ( $invalid_publisher_members as $label => $value ) {
+	ardc_test(
+		'publisher: invalid identifier rejected (' . $label . ')',
+		function () use ( $value ) {
+			$publisher = array(
+				'identifier'  => $value,
+				'displayName' => 'Example Publisher',
+			);
+			$errors    = ardc_test_publisher_errors( ardc_test_with_publisher( $publisher ) );
+			ardc_assert( 1 === count( $errors ), 'Expected exactly one publisher error, got ' . count( $errors ) . '.' );
+			ardc_assert( false !== strpos( $errors[0], 'publisher.identifier' ), 'Expected the message to name publisher.identifier.' );
+		}
+	);
+
+	ardc_test(
+		'publisher: invalid displayName rejected (' . $label . ')',
+		function () use ( $value ) {
+			$publisher = array(
+				'identifier'  => 'did:web:example.com',
+				'displayName' => $value,
+			);
+			$errors    = ardc_test_publisher_errors( ardc_test_with_publisher( $publisher ) );
+			ardc_assert( 1 === count( $errors ), 'Expected exactly one publisher error, got ' . count( $errors ) . '.' );
+			ardc_assert( false !== strpos( $errors[0], 'publisher.displayName' ), 'Expected the message to name publisher.displayName.' );
+		}
+	);
+}
+
+ardc_test(
+	'publisher: non-string identityType rejected',
+	function () {
+		foreach ( array( 123, true, array( 'did' ), new stdClass() ) as $value ) {
+			$publisher = array(
+				'identifier'   => 'did:web:example.com',
+				'displayName'  => 'Example Publisher',
+				'identityType' => $value,
+			);
+			$errors    = ardc_test_publisher_errors( ardc_test_with_publisher( $publisher ) );
+			ardc_assert( 1 === count( $errors ), 'Expected exactly one publisher error, got ' . count( $errors ) . '.' );
+			ardc_assert( false !== strpos( $errors[0], 'identityType' ), 'Expected the message to name identityType.' );
+		}
+	}
+);
+
+ardc_test(
+	'publisher: valid string identityType passes',
+	function () {
+		foreach ( array( 'did', 'dns', 'https' ) as $type ) {
+			$publisher = array(
+				'identifier'   => 'did:web:example.com',
+				'displayName'  => 'Example Publisher',
+				'identityType' => $type,
+			);
+			ardc_assert_same( array(), ardc_test_errors( ardc_test_with_publisher( $publisher ) ) );
+		}
+	}
+);
+
+/* -------------------------------------------------------------------------
  * Summary.
  * ---------------------------------------------------------------------- */
 

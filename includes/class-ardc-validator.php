@@ -207,10 +207,8 @@ class ARDC_Validator {
 			}
 
 			/* ---------- publisher ---------- */
-			if ( isset( $entry['publisher'] ) ) {
-				if ( ! is_array( $entry['publisher'] ) || empty( $entry['publisher']['identifier'] ) || empty( $entry['publisher']['displayName'] ) ) {
-					self::add( $issues, 'error', $label, __( 'The "publisher" object requires both "identifier" and "displayName".', 'ard-ai-catalog' ) );
-				}
+			if ( array_key_exists( 'publisher', $entry ) ) {
+				self::validate_publisher( $entry['publisher'], $label, $issues );
 			}
 
 			/* ---------- trust manifests ---------- */
@@ -292,6 +290,63 @@ class ARDC_Validator {
 					)
 				);
 			}
+		}
+	}
+
+	/**
+	 * Validate an entry's optional "publisher" object.
+	 *
+	 * When present, publisher must be a JSON object whose "identifier" and
+	 * "displayName" members are non-empty strings, and whose optional
+	 * "identityType" member is a string when present.
+	 *
+	 * @param mixed  $publisher Publisher value from the entry.
+	 * @param string $label     Entry label used in messages.
+	 * @param array  $issues    Issue list (by reference).
+	 */
+	private static function validate_publisher( $publisher, $label, &$issues ) {
+		if ( is_object( $publisher ) ) {
+			$publisher = get_object_vars( $publisher );
+		}
+
+		if ( ! is_array( $publisher ) ) {
+			self::add( $issues, 'error', $label, __( 'The "publisher" value must be a JSON object.', 'ard-ai-catalog' ) );
+			return;
+		}
+
+		if ( ! empty( $publisher ) && array_keys( $publisher ) === range( 0, count( $publisher ) - 1 ) ) {
+			self::add( $issues, 'error', $label, __( 'The "publisher" value must be a JSON object, not a list.', 'ard-ai-catalog' ) );
+			return;
+		}
+
+		foreach ( array( 'identifier', 'displayName' ) as $member ) {
+			if ( ! array_key_exists( $member, $publisher ) ) {
+				self::add(
+					$issues,
+					'error',
+					$label,
+					sprintf(
+						/* translators: %s: required publisher member name ("identifier" or "displayName"). */
+						__( 'The "publisher" object requires a "%s" string.', 'ard-ai-catalog' ),
+						$member
+					)
+				);
+			} elseif ( ! is_string( $publisher[ $member ] ) || '' === trim( $publisher[ $member ] ) ) {
+				self::add(
+					$issues,
+					'error',
+					$label,
+					sprintf(
+						/* translators: %s: required publisher member name ("identifier" or "displayName"). */
+						__( 'The "publisher.%s" value must be a non-empty string.', 'ard-ai-catalog' ),
+						$member
+					)
+				);
+			}
+		}
+
+		if ( array_key_exists( 'identityType', $publisher ) && ! is_string( $publisher['identityType'] ) ) {
+			self::add( $issues, 'error', $label, __( 'The "publisher.identityType" value must be a string.', 'ard-ai-catalog' ) );
 		}
 	}
 
